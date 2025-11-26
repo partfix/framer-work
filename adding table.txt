@@ -1,0 +1,40 @@
+adding table 
+
+  <?php
+        echo "
+        <table border='1' cellpadding='8' cellspacing='0'>
+        <tr>
+            <th>idNum</th>
+            <th>Campus</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Amount Paid</th>
+            <th>Attendance</th>
+            <th>Action</th>
+        </tr>
+    ";
+
+      if(!empty($result)){
+          foreach($result as $row){
+            echo "<tr>
+            <td>{$row['idNum']}</td>
+            <td>{$row['campus']}</td>
+            <td>{$row['studFName']}</td>
+            <td>{$row['studLName']}</td>
+            <td>{$row['amountPaid']}</td>
+            <td>{$row['action']}</td>
+            <td>
+             <form action='connect/edit.php' method='POST' style='display:inline'>
+                <input type='hidden' name='editMe' value='{$row['idNum']}'>
+                <button type='submit'>Edit</button>             
+              </form>
+
+              <form action='connect/delete.php' method='POST' style='display:inline'>
+                  <input type='hidden' name='deleteMe' value='{$row['idNum']}'>
+                <button type='submit'>Delete</button> 
+              </form>
+            </td>
+        </tr>";
+          }
+      }
+        ?>

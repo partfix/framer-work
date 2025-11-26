@@ -1,0 +1,21 @@
+delete
+
+<?php 
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+  try{
+  require_once("../includes/dbh.inc.php");
+  $id_cookie = $_POST['deleteMe'];
+
+
+  $query = "DELETE FROM registration WHERE idNum = :_edit";
+  $stmt = $pdo->prepare($query);
+  $stmt->bindParam(":_edit",  $id_cookie);
+  $stmt->execute();
+
+  header("Location: ../register.php");
+
+}catch(PDOException $e){
+  die("something  went wrong!" . $e->getmessage());
+}
+}

@@ -1,0 +1,23 @@
+dfef
+
+
+Insert Database
+
+	INSERT INTO table_name (username, password, email) values('john', '123', 'handcom@gmail.com');
+
+
+Update DATABASE
+
+	UPDATE users SET username = 'ethan', email = 'shake@gmail.com' WHERE id = 1; 
+
+	or 
+
+	UPDATE users SET username = 'ethan', email ='shake@gmail.com' WHERE username='john' 
+	AND email = 'shake@gmail.com';
+
+
+
+DELETE FROM users WHERE username = 'John',
+
+
+SELECT * FROM users;  --select all

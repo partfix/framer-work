@@ -1,0 +1,1 @@
+display all      try{        require_once "./includes/dbh.inc.php";        $query = "SELECT * FROM registration;";        $stmt = $pdo->prepare($query);        $stmt->execute();        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);      }catch(PDOException $e){        die("Server err " . $e->getmessage());      }

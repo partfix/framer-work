@@ -1,0 +1,46 @@
+asc and desc
+
+
+  <form action="filters.php" method="POST">
+        <label>Order By:</label>
+        <select name="filter">
+            <option value="ASC">ascending</option>
+            <option value="DESC">desending</option>
+        </select>
+        <button type="submit">Apply</button>
+        </form><br>
+        
+
+
+
+<?php 
+
+  $order_by = "ASC";
+
+
+  if(isset($_POST['filter'])){
+
+    $order_req = $_POST['filter'];
+
+    if($order_req === "ascending"){
+    $order_by = "ASC";
+    } elseif ($order_req === "descending" || $order_req === "desending") {
+   
+    $order_by = "DESC";
+}
+  }
+
+  try {
+    require_once("./includes/dbh.inc.php");
+    
+    $query = "SELECT * FROM registration ORDER BY studLName " . $order_by . ";"; 
+
+    $stmt = $pdo->prepare($query);
+    $stmt->execute();
+
+    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  } catch (PDOException $e){
+      die("oh no, something went wrong " . $e->getmessage());  
+    //throw $th;
+  }
+  ?>

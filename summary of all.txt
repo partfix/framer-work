@@ -1,0 +1,65 @@
+summary of all
+
+try {
+    // Get summary statistics grouped by campus
+    $query = "SELECT 
+                campus,
+                COUNT(*) as registered,
+                SUM(CASE WHEN `action` IN ('Yes', 'Attended') THEN 1 ELSE 0 END) as attended,
+                SUM(amountPaid) as total_collection
+              FROM registration 
+              GROUP BY campus";
+    
+    $stmt = $pdo->prepare($query);
+    $stmt->execute();
+    
+    $campus_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // Calculate totals
+    $total_registered = 0;
+    $total_attended = 0;
+    $total_collection = 0;
+    
+    foreach ($campus_data as $row) {
+        $total_registered += $row['registered'];
+        $total_attended += $row['attended'];
+        $total_collection += $row['total_collection'];
+    }
+    
+} catch (PDOException $e) {
+    die("Database error: " . $e->getMessage());
+}
+?>
+
+
+
+
+
+
+<table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Campus</th>
+            <th>Registered</th>
+            <th>Attended</th>
+            <th>Total Collection</th>
+        </tr>
+        
+        <?php foreach ($campus_data as $row): ?>
+        <tr>
+            <td><?php echo $row['campus']; ?></td>
+            <td><?php echo $row['registered']; ?></td>
+            <td><?php echo $row['attended']; ?></td>
+            <td><?php echo number_format($row['total_collection'], 2); ?></td>
+        </tr>
+        <?php endforeach; ?>
+        
+        <tr>
+            <td><strong>TOTALS</strong></td>
+            <td><strong><?php echo $total_registered; ?></strong></td>
+            <td><strong><?php echo $total_attended; ?></strong></td>
+            <td><strong><?php echo number_format($total_collection, 2); ?></strong></td>
+        </tr>
+    </table>
+    
+    <br>
+    <p><strong>Date Generated:</strong> <?php echo date('m/d/Y'); ?></p>

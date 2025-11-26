@@ -1,0 +1,35 @@
+insert data
+
+<?php
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+      $idnum = $_POST["idNum"];
+      $school = $_POST["campus"];
+      $Fname = $_POST["studFName"];
+      $Lname = $_POST["studLName"];
+      $amount = $_POST["amountPaid"];
+      $action = $_POST["attended"];
+
+      try{
+        require_once "../includes/dbh.inc.php";
+
+        $query = "INSERT INTO registration (idNum, campus, studFName, studLName, amountPaid, `action`) 
+        VALUES (:idNum, :campus, :studFName, :studLName, :amountPaid, :attendance);";
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(":idNum", $idnum);
+        $stmt->bindParam(":campus", $school);
+        $stmt->bindParam(":studFName", $Fname);
+        $stmt->bindParam(":studLName", $Lname);
+        $stmt->bindParam(":amountPaid", $amount);
+        $stmt->bindParam(":attendance", $action);
+        $stmt->execute();
+
+        header("Location: ../index.php");
+        die();
+
+      }catch(PDOException $e){
+        die("Server err " . $e->getmessage());
+      }
+}else{
+  header("Location: ../index.php");
+}
+?>
